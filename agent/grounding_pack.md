@@ -11,7 +11,7 @@
 | 5 | Bottleneck 2: Koramangala \| Evening | 30.5785 % on time | `outputs/part_b_results.txt` |
 | 6 | Bottleneck 3: Whitefield \| Lunch | 51.4986 % on time | `outputs/part_b_results.txt` |
 | 7 | Fourth-lowest cell: Powai \| Evening | 70.1717 % on time | `outputs/part_b_results.txt` |
-| 8 | Test 1 (bottleneck vs rest): mean 8.1374 vs 12.0907 min, p = 0.0000, reject H0 (selection bias caveat) | | `outputs/part_b_results.txt` |
+| 8 | | 8 | Test 1 (bottleneck vs rest): mean delivery time of the rest is 8.1374 min and of the bottleneck orders is 12.0907 min, p = 0.0000, reject H0 (selection bias caveat) | | `outputs/part_b_results.txt` |
 | 9 | Test 2 (Thane vs Powai): p = 0.2697, fail to reject H0 | | `outputs/part_b_results.txt` |
 | 10 | Model R² (final model) | 0.6790 | `outputs/part_c_results.txt` |
 | 11 | Minutes saved: shorter radius 9028.5037; evening capacity 7017.7456; fruits & veg picking 2960.5123 | | `outputs/part_c_results.txt` |
