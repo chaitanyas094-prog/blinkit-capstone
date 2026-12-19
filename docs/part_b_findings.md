@@ -1,0 +1,15 @@
+# Part B Findings
+
+All numbers come from `outputs/part_b_results.txt` and the four `outputs/part_b_*_table.csv` files.
+
+**(a) Three bottleneck patterns.** The three lowest cells are Andheri | Evening (on_time_pct 8.2627), Koramangala | Evening (30.5785) and Whitefield | Lunch (51.4986), covering `bottleneck_orders = 1323` clean orders. The fourth-lowest cell, Powai | Evening, is at 70.1717, which is 18.6731 points above the third bottleneck (70.1717 − 51.4986) and 61.9090 points above the first. The three bottlenecks stand clearly apart from the rest.
+
+**(b) Lowest band, category, cluster.** The lowest band is Evening (54.2256), the lowest category is Fruits & Vegetables (62.8239) and the lowest cluster is Andheri (64.9351). A cluster-level average alone would have hidden the pattern: Andheri's cluster figure of 64.9351 looks like a moderate problem, yet its Evening cell is 8.2627 while its other cells are about 92 (for example Andheri | Lunch 92.0424). Likewise Whitefield, a middling cluster at 76.5722, hides a Lunch-only problem at 51.4986.
+
+**(c) Boundary note.** `on_time_pct` (delivery_min <= 10) is 77.9025, while `on_time_pct_strict` (delivery_min < 10) is 65.0905. The difference is 77.9025 − 65.0905 = 12.8120 points, because many orders take exactly 10 minutes. "Within 10 minutes" must therefore be written down as `<= 10` or `< 10`; otherwise two teams report different headline numbers for the same orders.
+
+**(d) Test 1.** H0: mean delivery time of orders outside the three bottleneck cells is greater than or equal to that of orders inside them. H1: orders outside are faster on average (mean(a) < mean(b) in the helper's direction, with a = the other orders and b = the bottleneck orders, as the brief defines it). Alpha = 0.05. Results: mean(a) = 8.1374, mean(b) = 12.0907, t = −52.8482, df = 1676.2445, p_one_tail = 0.0000, so the decision is **reject H0** (`test1_reject_h0 = yes`). A **Type I error** here would mean concluding that the three cells are truly slower when they are not, so operations would spend rider capacity on cells that did not need it. The p-value overstates the evidence because the three cells were chosen precisely because they looked worst, so comparing them with the rest is not a fair test of a pre-specified hypothesis (selection bias).
+
+**(e) Test 2.** Thane versus Powai: mean(a) = 8.2602, mean(b) = 8.3104, t = −0.6139, df = 2882.7790, p_one_tail = 0.2697. The decision is **fail to reject H0** (`test2_reject_h0 = no`). Failing to reject is not proof that Thane and Powai are equal; it only says this sample cannot show a difference, and a small real gap could be hidden by noise. A **Type II error** would mean missing a real difference between two clusters, so a slower cluster would not be investigated.
+
+**(f) Where, not why.** A cell-level pattern shows where the promise breaks but not why, because it is a correlation, not causation. One possible lurking variable is rider supply (riders online per open order), which is low during the evening peak and may differ by cluster, so it could cause the slowness instead of the cluster or hour itself.
